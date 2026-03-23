@@ -1,24 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prueba Apis - Rick and Morty</title>
+    <title>Rick and Morty - Paginación Pro</title>
     <link rel="stylesheet" href="style.css">
     <script src="./scripts/main.js" type="module"></script>
 </head>
 <body>
     <header class="header">
-        <h2>Prueba Api</h2> 
-        <p>Consumiendo la API de Rick and Morty</p>
+        <h2>Dashboard Rick and Morty</h2> 
+        <p>Consumo de API + Paginación Avanzada</p>
     </header>
 
-    <main id="main" class="principal">
-        <input type="text" id="searchInput" required placeholder="Buscar personaje...">
-        
-        <button id="button" class="btn">Cargar Personajes</button>
+    <main class="principal">
+        <div class="controlsContainer">
+            <div class="selectGroup">
+                <label>Mostrar:</label>
+                <select id="limitSelect" class="btnSmall">
+                    <option value="5">5 personajes</option>
+                    <option value="10">10 personajes</option>
+                    <option value="20" selected>20 personajes</option>
+                </select>
+            </div>
 
-        <p id="status" class="status"></p>
+            <div class="pagination">
+                <button id="firstBtn" class="btnNav">Primera</button>
+                <button id="prev5Btn" class="btnNav">-5</button>
+                <button id="prevBtn" class="btnNav">Anterior</button>
+                
+                <span id="status" class="status"></span>
+                
+                <button id="nextBtn" class="btnNav">Siguiente</button>
+                <button id="next5Btn" class="btnNav">+5</button>
+                <button id="lastBtn" class="btnNav">Última</button>
+            </div>
+        </div>
 
         <div id="postsContainer"></div>
     </main>

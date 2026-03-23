@@ -1,9 +1,15 @@
-import { addLoadBtnEvent, addSearchInputEvent } from "./ui.js";
-import { loadData, searchCharacter } from "./service.js";
+import { loadCharacters, changePage } from "./service.js";
+import { render, initEvents } from "./ui.js";
+import { getState } from "./state.js";
 
-function start() {
-    addLoadBtnEvent(loadData);
-    addSearchInputEvent(searchCharacter);
+async function start() {
+    initEvents(changePage);
+    
+    if (getState("characters").length === 0) {
+        await loadCharacters();
+    }
+    
+    render();
 }
 
 start();
